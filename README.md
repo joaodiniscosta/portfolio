@@ -1,36 +1,44 @@
-# Personal Portfolio - João Costa
+# Personal portfolio, João Dinis Costa
 
-Welcome to the repository of my personal portfolio. This project serves as my digital business card, showcasing my professional journey, academic background, and technical projects.
+My digital business card: experience, projects, studies and contact, at
+[joaodiniscosta.github.io/portfolio](https://joaodiniscosta.github.io/portfolio/).
 
-## 🚀 Overview
+## The idea
 
-This site is a dynamic reflection of my trajectory as a Software Engineer and Team Leader, built to provide a clear and professional overview of my career and skills.
+The site borrows the language of security printing, the craft that makes banknotes and certificates hard to forge.
 
-- **Profile**: A brief professional summary of my evolution from full-stack development to technical leadership.
-- **Experience**: Detailed professional history, highlighting my roles at Deloitte and Samsys.
-- **Education**: Information on my academic path, including my Bachelor's and current Master's degree in Cybersecurity.
-- **Projects**: A showcase of my personal and professional work, including key initiatives.
+- **Portrait:** a photo turned into engraved lines by a WebGL shader, over a guilloché rosette.
+- **UV lamp:** follows the pointer or finger, and the button in the header switches it on for the whole page (dark theme).
+- **Seals:** each one is drawn from the SHA-256 hash of the text beside it. Same text, same seal.
+- **SentinelWeb demo:** runs the scoring rules of the [real extension](https://github.com/joaodiniscosta/SentinelWeb).
 
-## 🛠️ Tech Stack
+## Editing
 
-This project is built using:
+All the text is in `src/content.js`. To replace the CV, overwrite `public/joao-dinis-costa-cv.pdf`.
 
-- **Frontend**: React
-- **Styling**: React-Bootstrap
-- **Animations**: Framer Motion
-- **Deployment**: GitHub
+| Path | What it holds |
+| --- | --- |
+| `src/content.js` | Copy, links, roles, projects, certificates |
+| `src/styles.css` | Colours and type for both themes, layout |
+| `src/lib/engraving.js` | Portrait shader |
+| `src/lib/guilloche.js` | Seals and note patterns |
+| `src/lib/sentinel.js` | SentinelWeb scoring rules |
+| `src/Assets/portrait-map.webp` | Portrait data for the shader (red: tone, green: depth, blue: cut-out) |
 
-## 📂 Structure
+## Running it
 
-- `src/components/`: Modular UI components (Experience, Education, etc.).
-- `src/assets/`: Media and static files.
-- `public/`: Public assets and manifest.
+```bash
+npm install
+npm start       # development
+npm test        # hashing, scoring and render tests
+npm run build   # production build in ./build
+```
 
-## 👤 Contact
+Every push to `main` deploys to GitHub Pages.
 
-- **LinkedIn**: [João Costa](https://www.linkedin.com/in/joaodinis-costa)
-- **Email**: joaodinis.costa@hotmail.com
+Built with React. Type: Commissioner.
 
----
+## Contact
 
-_Built by João Costa | 2026_  
+- [LinkedIn](https://www.linkedin.com/in/jo%C3%A3omigueldinismoreiracosta/)
+- joaodinis.costa@hotmail.com
