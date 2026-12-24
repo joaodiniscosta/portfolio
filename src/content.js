@@ -1,0 +1,130 @@
+// All the copy on the site lives here. Edit this file to update the portfolio.
+
+export const links = {
+  email: "joaodinis.costa@hotmail.com",
+  github: "https://github.com/joaodiniscosta",
+  linkedin: "https://www.linkedin.com/in/jo%C3%A3omigueldinismoreiracosta/",
+  cv: `${process.env.PUBLIC_URL}/joao-dinis-costa-cv.pdf`,
+};
+
+export const intro =
+  "I lead a team of 15 developers at Deloitte, on a ServiceNow application used by more than 30,000 people. I’m also studying for a master’s in cybersecurity.";
+
+export const roles = [
+  {
+    title: "Team Leader, ServiceNow",
+    company: "Deloitte",
+    period: "2026 to present",
+    summary:
+      "I lead 15 developers and oversee how a low-code application with more than 30,000 active users evolves.",
+    points: [
+      ["Roadmap", "I define the technical roadmap with Product Owners, so the work follows the business objectives."],
+      ["Mentoring", "I mentor junior engineers and set the bar for code quality across the team."],
+      ["Operations", "I streamline GBS processes and instance transitions to keep the platform stable through critical phases."],
+    ],
+  },
+  {
+    title: "Tech Analyst, ServiceNow",
+    company: "Deloitte",
+    period: "2024 to 2026",
+    summary:
+      "I helped the platform evolve, building new features shaped by monitoring and user feedback.",
+    points: [
+      ["Specification", "I turned complex business requirements into detailed technical specifications for ServiceNow."],
+      ["Incidents", "I resolved technical bottlenecks and system incidents before they slowed the team down."],
+      ["Performance", "I analysed system metrics to find risks and keep the platform responsive under high load."],
+    ],
+  },
+  {
+    title: "Full-stack Developer, JavaScript and .NET",
+    company: "Samsys",
+    period: "2024",
+    summary:
+      "I worked directly with clients on tailored solutions and built two new modules for an existing platform.",
+    points: [
+      ["Clients", "I met clients to understand what they needed, then delivered custom solutions to match."],
+      ["Integration", "I extended existing platforms in modules, with clean architecture that is easy to maintain."],
+    ],
+  },
+];
+
+export const sentinel = {
+  title: "SentinelWeb",
+  summary:
+    "A Chrome extension that audits every site you open. It reads the security headers, checks whether external scripts carry integrity hashes, and scores the page out of 100.",
+  invite: "This is its scoring engine. Change the site’s setup and see what it costs.",
+  stack: "JavaScript, Manifest V3, FastAPI, PostgreSQL",
+  href: "https://github.com/joaodiniscosta/SentinelWeb",
+};
+
+export const projects = [
+  {
+    title: "JustNext",
+    summary: "A minimalist to-do app that keeps you on your immediate tasks, with secure sign-in and cloud storage.",
+    stack: "Python, Streamlit, Supabase",
+    href: "https://github.com/joaodiniscosta/JustNext",
+    tone: "rose",
+  },
+  {
+    title: "Smart Headlines",
+    summary: "A daily news digest for any topic, fetched, designed and delivered to your inbox automatically.",
+    stack: "Python, NewsAPI, SMTP",
+    href: "https://github.com/joaodiniscosta/SmartHeadlines",
+    tone: "ochre",
+  },
+  {
+    title: "NeuroHR",
+    summary: "A human resources API for employees, departments and company assets, built by a team of five for a secure software course.",
+    stack: "Java, Spring Boot, Docker",
+    href: "https://github.com/joaodiniscosta/neuroHR",
+    tone: "teal",
+  },
+  {
+    title: "RobDroneGo",
+    summary: "A web interface that lets school staff send drones and robots on tasks, with live video and telemetry.",
+    stack: "TypeScript, Node.js",
+    href: "https://github.com/joaodiniscosta/RobDroneGo",
+    tone: "violet",
+  },
+];
+
+export const degrees = [
+  {
+    title: "Master’s in Cybersecurity",
+    issuer: "ISEP, Porto",
+    period: "2024 to present",
+    subjects: ["Network security and architecture", "Cryptography and secure communications", "Cloud security and zero trust"],
+  },
+  {
+    title: "Bachelor’s in Software Engineering",
+    issuer: "ISEP, Porto",
+    period: "2021 to 2024",
+    subjects: ["Software architecture", "Agile and DevOps", "Relational database design", "Full-stack web development"],
+  },
+];
+
+export const certificates = [
+  { title: "Certified Implementation Specialist, HR", issuer: "ServiceNow", year: "2026" },
+  { title: "Ethical Hacking", issuer: "Cisco", year: "2025" },
+  { title: "The Complete Cyber Security Course", issuer: "Udemy", year: "2025" },
+  { title: "Blockchain A-Z", issuer: "Udemy", year: "2025" },
+  { title: "Certified System Administrator", issuer: "ServiceNow", year: "2024" },
+  { title: "Digital Marketing", issuer: "Miles in the Sky", year: "2024" },
+  { title: "No-Code Development", issuer: "NoCode Institute", year: "2024" },
+  { title: "Personal Finance", issuer: "Magma Studio", year: "2024" },
+];
+
+export const about = {
+  lead: "I learned to stay calm under pressure waiting tables, not writing code.",
+  paragraphs: [
+    "From the age of 18 I spent three years in catering, serving tables and bars at events. It taught me to speak clearly and keep the quality steady when everything is happening at once.",
+    "After my degree I moved to Germany for an internship at a food production company, looking after the software that stamps the packaging lines. That is where I saw what code does once it reaches a factory floor.",
+    "Home is Vila Nova de Famalicão, Portugal. Away from work I follow financial markets, train, and keep learning, lately about AI in security and blockchain.",
+  ],
+  facts: [
+    ["Languages I code in", "C#, Java, Python, TypeScript, JavaScript"],
+    ["What I build with", "ServiceNow, React, Node.js, .NET, PostgreSQL"],
+    ["What’s on my machine", "VS Code, Visual Studio, Postman, Kali, Ubuntu, PowerShell"],
+    ["Languages I speak", "Portuguese, English, Spanish, some German"],
+  ],
+};
