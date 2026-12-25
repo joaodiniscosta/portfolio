@@ -59,9 +59,17 @@ export const sentinel = {
 
 export const projects = [
   {
+    title: "Plexus",
+    summary: "Proves that a file existed and hasn’t changed. It draws the file’s SHA-256 fingerprint as a disc of glass and registers it on a blockchain, and the file never leaves your device.",
+    stack: "Solidity, ethers.js, React",
+    href: "https://github.com/joaodiniscosta/Plexus",
+    tone: "azure",
+    wide: true,
+  },
+  {
     title: "JustNext",
-    summary: "A minimalist to-do app that keeps you on your immediate tasks, with secure sign-in and cloud storage.",
-    stack: "Python, Streamlit, Supabase",
+    summary: "A to-do app that works like a take-a-number queue: one paper ticket is served at a time, and the rest wait their turn.",
+    stack: "React, Supabase, PostgreSQL",
     href: "https://github.com/joaodiniscosta/JustNext",
     tone: "rose",
   },

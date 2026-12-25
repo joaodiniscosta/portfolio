@@ -183,6 +183,7 @@ legend { font-weight: 650; padding: 0 0 6px; }
 /* Project notes */
 .notes { padding-top: clamp(20px, 2.6vw, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 40px); }
 .note { position: relative; aspect-ratio: 1.92; min-height: 320px; width: 100%; background: var(--note); overflow: hidden; }
+@media (min-width: 1181px) { .note.is-wide { grid-column: 1 / -1; aspect-ratio: auto; height: clamp(320px, 30vw, 440px); } }
 .note canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .note::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid var(--ink-1); pointer-events: none; }
 .note-text { position: relative; height: 100%; width: 55%; padding: clamp(26px, 2.8vw, 44px); display: flex; flex-direction: column; gap: 12px;
@@ -192,10 +193,12 @@ legend { font-weight: 650; padding: 0 0 6px; }
 .note h3 a::after { content: ""; position: absolute; inset: 0; width: 181.9%; z-index: 1; }
 .note:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
 .note .stack { margin-top: auto; color: var(--ink); font-weight: 600; }
+.is-azure { --note: #bcd6ee; --ink-1: #0b4a8f; --ink-2: #a3174f; --ink-3: #00706f; }
 .is-rose { --note: #f2cfd9; --ink-1: #a3174f; --ink-2: #5a2b9f; --ink-3: #c25a00; }
 .is-ochre { --note: #f0dba6; --ink-1: #8f5200; --ink-2: #b01f4f; --ink-3: #1d5f8a; }
 .is-teal { --note: #b9ddd6; --ink-1: #005f5e; --ink-2: #2f3fa0; --ink-3: #8a5a00; }
 .is-violet { --note: #d3c9f0; --ink-1: #4a2196; --ink-2: #00706f; --ink-3: #b01f63; }
+:root[data-lamp="on"] .is-azure { --note: #06224f; --ink-1: #6ec1ff; --ink-2: #ff7fc0; --ink-3: #ccff5c; }
 :root[data-lamp="on"] .is-rose { --note: #3a0c3f; --ink-1: #ff6b98; --ink-2: #ffc14d; --ink-3: #45e0ff; }
 :root[data-lamp="on"] .is-ochre { --note: #33180f; --ink-1: #ffb63d; --ink-2: #ff618f; --ink-3: #ccff5c; }
 :root[data-lamp="on"] .is-teal { --note: #04303f; --ink-1: #3df0d0; --ink-2: #ccff5c; --ink-3: #6ea8ff; }

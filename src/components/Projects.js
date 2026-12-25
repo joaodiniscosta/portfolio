@@ -56,7 +56,7 @@ function Note({ project }) {
   }, [lamp]);
 
   return (
-    <li className={`note is-${project.tone}`}>
+    <li className={`note is-${project.tone}${project.wide ? " is-wide" : ""}`}>
       <canvas ref={ref} aria-hidden="true" />
       <div className="note-text">
         <h3>
