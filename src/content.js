@@ -57,12 +57,15 @@ export const sentinel = {
   href: "https://github.com/joaodiniscosta/SentinelWeb",
 };
 
+// `app` opens the running project and `demo` is a video; both are optional.
 export const projects = [
   {
     title: "Plexus",
     summary: "Proves that a file existed and hasn’t changed. It draws the file’s SHA-256 fingerprint as a disc of glass and registers it on a blockchain, and the file never leaves your device.",
     stack: "Solidity, ethers.js, React",
     href: "https://github.com/joaodiniscosta/Plexus",
+    app: "https://joaodiniscosta.github.io/Plexus/",
+    demo: "https://joaodiniscosta.github.io/Plexus/demo.mp4",
     tone: "azure",
     wide: true,
   },
@@ -71,6 +74,8 @@ export const projects = [
     summary: "A to-do app that works like a take-a-number queue: one paper ticket is served at a time, and the rest wait their turn.",
     stack: "React, Supabase, PostgreSQL",
     href: "https://github.com/joaodiniscosta/JustNext",
+    app: "https://joaodiniscosta.github.io/JustNext/",
+    demo: "https://joaodiniscosta.github.io/JustNext/demo.mp4",
     tone: "rose",
   },
   {
@@ -112,6 +117,7 @@ export const degrees = [
 ];
 
 export const certificates = [
+  { title: "Certified Implementation Specialist, Data Foundations", issuer: "ServiceNow", year: "2026" },
   { title: "Certified Implementation Specialist, HR", issuer: "ServiceNow", year: "2026" },
   { title: "Ethical Hacking", issuer: "Cisco", year: "2025" },
   { title: "The Complete Cyber Security Course", issuer: "Udemy", year: "2025" },

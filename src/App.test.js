@@ -18,6 +18,14 @@ test("scores follow SentinelWeb's rules", () => {
   expect(score({ sri: true })).toBe(0);
 });
 
+test("projects that run link to the app and to the code", () => {
+  render(<App />);
+  expect(screen.getByRole("link", { name: /Open the app\s*: Plexus/ })).toHaveAttribute("href", "https://joaodiniscosta.github.io/Plexus/");
+  expect(screen.getByRole("link", { name: /Code\s+of Plexus/ })).toHaveAttribute("href", "https://github.com/joaodiniscosta/Plexus");
+  fireEvent.click(screen.getByRole("button", { name: /Demo\s+of JustNext/ }));
+  expect(screen.getByLabelText("Demo of JustNext")).toBeInTheDocument();
+});
+
 test("the page renders and the audit reacts to a switch", () => {
   render(<App />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("João Dinis Costa");
