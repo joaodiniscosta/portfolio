@@ -57,6 +57,7 @@ export const akhet = {
   stack: "Solidity, viem, React",
   href: "https://github.com/joaodiniscosta/akhet",
   app: "https://joaodiniscosta.github.io/akhet/",
+  demo: "https://joaodiniscosta.github.io/akhet/demo.mp4",
   finding: "Deposits that couldn’t leave in full, by size",
   method: "I tried the usual withdrawal on 1,629 deposits in 201 Morpho vaults on 25 December 2026. Choose a size, and the seal comes undone by that much.",
   sizes: [

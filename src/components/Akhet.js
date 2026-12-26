@@ -9,7 +9,7 @@ const seal = sealFromText("Akhet");
 const share = ([, tried, stuck]) => stuck / tried;
 
 /** The main project, as the largest note. Its seal comes undone by as much as the deposits of the chosen size that were stuck. */
-export default function Akhet() {
+export default function Akhet({ onDemo }) {
   const lamp = useLamp();
   const [size, setSize] = useState(akhet.sizes.length - 1);
   const goal = share(akhet.sizes[size]);
@@ -69,6 +69,7 @@ export default function Akhet() {
         <p className="stack">{akhet.stack}</p>
         <p className="note-actions">
           <a className="note-open" href={akhet.app} target="_blank" rel="noopener noreferrer">Open the app<span className="sr">: {akhet.title}</span></a>
+          <button type="button" onClick={() => onDemo(akhet)}>Demo<span className="sr"> of {akhet.title}</span></button>
           <a href={akhet.href} target="_blank" rel="noopener noreferrer">Code<span className="sr"> of {akhet.title}</span></a>
         </p>
       </div>

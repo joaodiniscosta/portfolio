@@ -33,6 +33,7 @@ test("Akhet comes first, and its sizes can be chosen", () => {
   expect(titles).not.toContain("NeuroHR");
   expect(screen.getByRole("link", { name: /Open the app\s*: Akhet/ })).toHaveAttribute("href", "https://joaodiniscosta.github.io/akhet/");
   expect(screen.getByRole("radio", { name: /Over \$1\s*million/ })).toBeChecked();
+  expect(screen.getByRole("button", { name: /Demo\s+of Akhet/ })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("radio", { name: /Under \$1,000/ }));
   expect(screen.getByRole("radio", { name: /Under \$1,000/ })).toBeChecked();
 });

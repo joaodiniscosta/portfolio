@@ -119,7 +119,7 @@ export default function Projects() {
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <div className="section is-tight"><h2 id="projects-title">Things I’ve built</h2></div>
       <div className="section notes">
-        <Akhet />
+        <Akhet onDemo={setDemo} />
         <ul>{projects.map((p) => <Note key={p.title} project={p} onDemo={setDemo} />)}</ul>
       </div>
       <Sentinel />
