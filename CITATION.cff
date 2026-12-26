@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or write about this work, please cite it like this.
+type: software
+title: "Portfolio of João Dinis Costa"
+abstract: "Personal site."
+authors:
+  - given-names: João
+    family-names: Dinis Costa
+    website: https://joaodiniscosta.github.io/portfolio/
+repository-code: https://github.com/joaodiniscosta/portfolio

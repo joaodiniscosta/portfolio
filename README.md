@@ -42,3 +42,5 @@ Built with React. Type: Commissioner.
 
 - [LinkedIn](https://www.linkedin.com/in/jo%C3%A3omigueldinismoreiracosta/)
 - joaodinis.costa@hotmail.com
+
+© João Dinis Costa. All rights reserved: the code is here to be read, not to be reused. See [LICENSE](LICENSE).
