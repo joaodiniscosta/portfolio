@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import { animated } from "../lib/entrance";
 import { drawSeal, prepare, sealFromText } from "../lib/guilloche";
-import { useLamp } from "../lib/lamp";
+import { calm, useLamp } from "../lib/lamp";
 
 export function inksOf(el) {
   const css = getComputedStyle(el);
@@ -15,7 +15,7 @@ export function inksOf(el) {
 export function useCanvas(paint, deps) {
   const ref = useRef(null);
   const come = useRef(null);
-  if (come.current === null) come.current = animated() ? 0 : 1;
+  if (come.current === null) come.current = animated() && !calm() ? 0 : 1; // with less motion, the block it is in fades in
   const latest = useRef(paint);
   latest.current = (canvas) => paint(canvas, come.current);
   const near = useRef(false);

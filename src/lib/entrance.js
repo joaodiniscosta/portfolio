@@ -1,6 +1,6 @@
 // How the page arrives, engraved line by line: the first screen as one movement, once the font and the
-// portrait are here, and each block after it when it comes into view.
-import { calm } from "./lamp";
+// portrait are here, and each block after it when it comes into view. For people who asked for less motion nothing
+// travels, turns or is drawn: things fade in, and lines swell where they are (see entrance.css).
 
 const root = document.documentElement;
 const BLOCKS = [
@@ -9,21 +9,22 @@ const BLOCKS = [
 ].join(",");
 const LONGEST = 1200; // a slow font or picture doesn't hold the page back for longer than this
 
-/** Nothing is animated for people who asked for less motion. */
-export const animated = () => !calm() && !!window.IntersectionObserver;
+export const animated = () => !!window.IntersectionObserver;
 export const settle = (t) => 1 - Math.pow(1 - t, 3);
 export const between = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 
-/** Resolves when the first screen can be shown whole. */
-export function ready(picture) {
+/** Resolves when the first screen can be shown whole, and somebody is looking: a tab opened behind others waits. */
+export async function ready(picture) {
   const image = new Promise((done) => { const i = new Image(); i.onload = i.onerror = done; i.src = picture; });
   const fonts = document.fonts ? document.fonts.load('750 80px "Commissioner Variable"', "João").catch(() => {}) : null;
-  return Promise.race([Promise.all([image, fonts]), new Promise((done) => setTimeout(done, LONGEST))]);
+  await Promise.race([Promise.all([image, fonts]), new Promise((done) => setTimeout(done, LONGEST))]);
+  if (document.visibilityState === "hidden") await new Promise((done) => document.addEventListener("visibilitychange", done, { once: true }));
 }
 
 /** Starts the first screen. The hero listens for it. */
 export function begin() {
   root.dataset.stage = "in";
+  try { sessionStorage.removeItem("again"); } catch (e) { /* see public/index.html */ }
   clearTimeout(begin.end);
   begin.end = setTimeout(() => { root.dataset.stage = "done"; }, 2800); // and then it is an ordinary page
   window.dispatchEvent(new Event("entrance"));

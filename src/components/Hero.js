@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { intro, links } from "../content";
 import { createEngraving } from "../lib/engraving";
+import { createFlatEngraving } from "../lib/engravingFlat";
 import { animated } from "../lib/entrance";
 import { calm, useLamp } from "../lib/lamp";
+import { inksOf } from "./Seal";
 import portraitMap from "../Assets/portrait-map.webp";
-import photo from "../Assets/me.jpg";
 
 function HeroText({ ghost }) {
   // The ghost is the same text in lamp colours, clipped to the lamp's disc.
@@ -68,6 +69,7 @@ export default function Hero() {
     const el = root.current;
     const still = calm();
     let draw = null;
+    let plain = false; // no WebGL: a still portrait
     let frame = 0;
     let visible = true;
     let box = { w: el.clientWidth, h: el.clientHeight };
@@ -86,7 +88,13 @@ export default function Hero() {
       if (!draw || !visible || !begun || !ghost.current) return;
       if (!start) start = now;
       const t = (now - start) / 1000;
-      const cut = still ? 1 : 1 - Math.pow(1 - Math.min(1, t / 2.4), 2.2);
+      const cut = 1 - Math.pow(1 - Math.min(1, t / 2.4), 2.2);
+      const dpr = Math.min(window.devicePixelRatio || 1, box.w < 640 ? 3 : 2);
+      if (plain) {
+        const css = getComputedStyle(el);
+        draw({ width: box.w, height: box.h, dpr, ...plan, inks: inksOf(el), ink: css.getPropertyValue("--ink"), uv: lampRef.current });
+        return;
+      }
       const idle = !target || (lastTouch && now - lastTouch > 3500);
       const goal = idle
         ? still
@@ -100,7 +108,7 @@ export default function Hero() {
       draw({
         width: box.w,
         height: box.h,
-        dpr: Math.min(window.devicePixelRatio || 1, box.w < 640 ? 3 : 2),
+        dpr,
         ...plan,
         lamp: [pos[0], y, radius],
         uv: lampRef.current ? 1 : 0,
@@ -108,7 +116,7 @@ export default function Hero() {
         tilt: (pos[0] - box.w / 2) / box.w + (still ? 0 : Math.sin(t * 0.2) * 0.4),
       });
       ghost.current.style.clipPath = `circle(${radius}px at ${pos[0]}px ${y}px)`;
-      if (!still) queue();
+      if (!still || cut < 1) queue(); // with less motion it only draws itself, and then stands still
     };
     const queue = () => { if (!frame && !dead) frame = requestAnimationFrame(render); };
     wake.current = queue;
@@ -120,10 +128,14 @@ export default function Hero() {
     image.onload = () => {
       if (dead) return;
       draw = createEngraving(canvas.current, image);
-      if (!draw) return setFlat(true);
+      if (!draw) {
+        setFlat(true); // puts a new canvas in its place
+        plain = true;
+        draw = createFlatEngraving(canvas.current, image);
+      }
       queue();
-      return undefined;
     };
+    image.onerror = () => { if (!image.src.includes("?")) image.src = `${portraitMap}?again`; };
     image.src = portraitMap;
 
     const move = (e) => {
@@ -164,16 +176,13 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" ref={root}>
-      {flat ? (
-        <img className="hero-photo" src={photo} alt="João Dinis Costa, smiling, in a white shirt" />
-      ) : (
-        <canvas
-          ref={canvas}
-          className="hero-canvas"
-          role="img"
-          aria-label="Portrait of João Dinis Costa engraved in fine lines, like the portrait on a banknote. A UV lamp moves over it and makes the ink glow."
-        />
-      )}
+      <canvas
+        key={flat ? "flat" : "live"}
+        ref={canvas}
+        className={`hero-canvas${flat ? " is-flat" : ""}`}
+        role="img"
+        aria-label={`Portrait of João Dinis Costa engraved in fine lines, like the portrait on a banknote.${flat ? "" : " A UV lamp moves over it and makes the ink glow."}`}
+      />
       <HeroText />
       <div className="hero-ghost" ref={ghost} aria-hidden="true"><HeroText ghost /></div>
     </section>
