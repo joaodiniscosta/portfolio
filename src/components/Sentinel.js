@@ -28,11 +28,11 @@ export default function Sentinel() {
   const total = score(site);
   const damage = useRef(1 - total / 100);
 
-  const paint = (canvas) => {
+  const paint = (canvas, come = far.current) => {
     const p = prepare(canvas);
-    if (p) drawSeal(p.ctx, p.w / 2, p.h / 2, p.w * 0.44, seal, inksOf(canvas), { damage: damage.current, line: 0.9 });
+    if (p) drawSeal(p.ctx, p.w / 2, p.h / 2, p.w * 0.44, seal, inksOf(canvas), { damage: damage.current, line: 0.9, come });
   };
-  const ref = useCanvas(paint, [lamp]);
+  const [ref, far] = useCanvas(paint, [lamp]);
 
   // The seal unravels as the score falls and closes again as it recovers.
   useEffect(() => {

@@ -1,0 +1,38 @@
+/* How the page arrives. Nothing here runs with reduced motion, and nothing stays afterwards. */
+@property --cut { syntax: "<number>"; inherits: true; initial-value: 0.96; }
+@property --gap { syntax: "<number>"; inherits: true; initial-value: 1; }
+:root { --settle: cubic-bezier(0.16, 0.8, 0.24, 1); --even: cubic-bezier(0.45, 0.05, 0.25, 1); }
+html:not([data-stage]) #root { visibility: hidden; }
+/* A mask ends with the box, and the tail of a letter doesn't. */
+.hero-name, h2, h3 { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
+@keyframes appear { from { opacity: 0; } }
+
+/* While it waits. Only seen on a slow connection. */
+.waiting { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; transition: opacity 0.35s, visibility 0.35s; animation: appear 0.4s 0.35s backwards; }
+html[data-stage] .waiting { opacity: 0; visibility: hidden; }
+.waiting svg { width: 64px; height: 64px; fill: none; stroke: var(--ink); overflow: visible; }
+
+/* Letters begin as fine lines and swell until they are solid, like the portrait. */
+@keyframes engrave { from { --cut: 0; --gap: 0; } 62% { --gap: 0; } to { --cut: 0.96; --gap: 1; } }
+@keyframes rule { from { transform: scaleX(0); } }
+[data-stage="in"] .hero-text .hero-name, .arrives:is(h2, h3), .arrives :is(h3, .sentinel-score strong) {
+  --pitch: 0.085em;
+  -webkit-mask-image: repeating-linear-gradient(177deg, #000 0 calc(var(--pitch) * var(--cut)), rgb(0 0 0 / var(--gap)) calc(var(--pitch) * var(--cut) + 0.4px) var(--pitch));
+  mask-image: repeating-linear-gradient(177deg, #000 0 calc(var(--pitch) * var(--cut)), rgb(0 0 0 / var(--gap)) calc(var(--pitch) * var(--cut) + 0.4px) var(--pitch));
+}
+:is(.role, .certificates li, .degree) h3, .arrives:is(h3), .note h3 { --pitch: 0.13em; }
+[data-stage="in"] .hero-text .hero-name { animation: engrave 1.7s var(--even) both; }
+[data-stage="in"] .hero-intro { animation: appear 0.9s 0.6s backwards; }
+[data-stage="in"] .hero-actions { animation: appear 0.9s 0.8s backwards; }
+[data-stage="in"] .header { animation: appear 0.9s 0.3s backwards; }
+.arrives:not(.is-in, .is-still) { opacity: 0; }
+.arrives.is-in { animation: appear 0.8s var(--wait) backwards; }
+.arrives.is-in:is(h2, h3) { animation: engrave 1.3s var(--wait) var(--even) backwards; }
+.arrives.is-in :is(h3, strong) { animation: engrave 1.3s calc(var(--wait) + 0.15s) var(--even) backwards; }
+.arrives:is(.role, .certificates li) { position: relative; border-top-color: transparent; }
+.arrives:is(.role, .certificates li)::before { content: ""; position: absolute; inset: -1.5px 0 auto; height: 1.5px; background: var(--ink); transform-origin: 0 0; }
+.certificates li.arrives::before { top: -1px; height: 1px; background: var(--rule); }
+.arrives.is-in::before { animation: rule 1.2s var(--wait) var(--settle) backwards; }
+.trace { stroke-dasharray: 1; animation: trace 2.2s var(--even) infinite; }
+@keyframes trace { from { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } 100% { opacity: 0; } }

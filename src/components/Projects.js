@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projects } from "../content";
+import { between, settle } from "../lib/entrance";
 import { drawGround, drawSeal, prepare, sealFromText } from "../lib/guilloche";
 import { calm, useLamp } from "../lib/lamp";
 import { inksOf, useCanvas } from "./Seal";
@@ -43,20 +44,23 @@ function Note({ project, onDemo }) {
   const seal = useMemo(() => sealFromText(project.title), [project.title]);
   const tilt = useRef(0);
 
-  const paint = (canvas) => {
+  const paint = (canvas, come = far.current) => {
     const p = prepare(canvas);
     if (!p) return;
     const inks = inksOf(canvas);
+    // The ground is drawn from left to right, and then the seal.
+    p.ctx.save();
     p.ctx.globalAlpha = lamp ? 0.3 : 0.26;
+    if (come < 1) { p.ctx.beginPath(); p.ctx.rect(0, 0, p.w * settle(between(come, 0, 0.5)), p.h); p.ctx.clip(); }
     drawGround(p.ctx, p.w, p.h, seal, inks[0], tilt.current);
-    p.ctx.globalAlpha = 1;
+    p.ctx.restore();
     // Wide notes carry the seal on the right; on phones it rises from the bottom edge.
     const narrow = p.w < 520;
     const r = narrow ? p.w * 0.47 : Math.min(p.h * 0.62, p.w * 0.33);
     const [x, y] = narrow ? [p.w * 0.5, p.h - 14] : [p.w - r * 0.72, p.h * 0.5];
-    drawSeal(p.ctx, x, y, r, seal, inks, { tilt: tilt.current * 2 });
+    drawSeal(p.ctx, x, y, r, seal, inks, { tilt: tilt.current * 2, come: between(come, 0.16, 1) });
   };
-  const ref = useCanvas(paint, [lamp, seal]);
+  const [ref, far] = useCanvas(paint, [lamp, seal]);
 
   // Tilting a note: the weave shifts with the pointer, or with the scroll on touch screens.
   useEffect(() => {

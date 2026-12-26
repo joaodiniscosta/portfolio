@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { intro, links } from "../content";
 import { createEngraving } from "../lib/engraving";
+import { animated } from "../lib/entrance";
 import { calm, useLamp } from "../lib/lamp";
 import portraitMap from "../Assets/portrait-map.webp";
 import photo from "../Assets/me.jpg";
@@ -77,13 +78,15 @@ export default function Hero() {
     let lastTouch = 0;
     let start = 0;
     let dead = false;
+    let begun = !animated() || !!document.documentElement.dataset.stage;
+    const lampAt = 2.1; // the lamp comes on when everything else is there
 
     const render = (now) => {
       frame = 0;
-      if (!draw || !visible) return;
+      if (!draw || !visible || !begun || !ghost.current) return;
       if (!start) start = now;
       const t = (now - start) / 1000;
-      const cut = still ? 1 : 1 - Math.pow(1 - Math.min(1, t / 2.2), 3);
+      const cut = still ? 1 : 1 - Math.pow(1 - Math.min(1, t / 2.4), 2.2);
       const idle = !target || (lastTouch && now - lastTouch > 3500);
       const goal = idle
         ? still
@@ -92,7 +95,7 @@ export default function Hero() {
         : target;
       const ease = idle ? 0.045 : 0.2;
       pos = [pos[0] + (goal[0] - pos[0]) * (still ? 1 : ease), pos[1] + (goal[1] - pos[1]) * (still ? 1 : ease)];
-      const radius = plan.lampR * (still ? 1 : Math.min(1, Math.max(0, (t - 1.1) / 0.6)));
+      const radius = plan.lampR * (still ? 1 : Math.min(1, Math.max(0, 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - lampAt) / 0.7)), 3))));
       const y = Math.max(pos[1], radius + 74); // keeps the disc clear of the header
       draw({
         width: box.w,
@@ -109,6 +112,9 @@ export default function Hero() {
     };
     const queue = () => { if (!frame && !dead) frame = requestAnimationFrame(render); };
     wake.current = queue;
+
+    const enter = () => { begun = true; queue(); };
+    window.addEventListener("entrance", enter);
 
     const image = new Image();
     image.onload = () => {
@@ -147,6 +153,7 @@ export default function Hero() {
     return () => {
       dead = true;
       cancelAnimationFrame(frame);
+      window.removeEventListener("entrance", enter);
       resize.disconnect();
       seen.disconnect();
       el.removeEventListener("pointermove", move);

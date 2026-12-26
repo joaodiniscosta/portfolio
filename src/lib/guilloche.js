@@ -27,8 +27,10 @@ const wobble = (t, k, s) => Math.sin(t * 3 + k * 1.7 + s) * 0.5 + Math.sin(t * 7
 /**
  * @param damage 0 draws the seal whole, 1 lets its lines come apart
  * @param tilt   shifts the weave, as when a note is tilted in the hand
+ * @param come   how much of every line the pen has drawn, from 0 to 1
  */
-export function drawSeal(ctx, cx, cy, radius, seal, inks, { damage = 0, tilt = 0, line = 0.8 } = {}) {
+export function drawSeal(ctx, cx, cy, radius, seal, inks, { damage = 0, tilt = 0, line = 0.8, come = 1 } = {}) {
+  if (!come) return;
   ctx.lineWidth = line;
   ctx.lineJoin = "round";
   const small = radius < 60; // coarser weave, so it stays crisp at stamp size
@@ -38,10 +40,13 @@ export function drawSeal(ctx, cx, cy, radius, seal, inks, { damage = 0, tilt = 0
     const steps = Math.min(900, Math.max(240, ring.n * 26));
     const copies = small ? Math.ceil(ring.copies * 0.5) : ring.copies;
     const turn = tilt * (ri % 2 ? -1 : 1);
+    const own = Math.min(1, Math.max(0, (come - ri * 0.1) / 0.8)); // the outer ring first
+    if (!own) return;
+    const upTo = Math.ceil(steps * (1 - Math.pow(1 - own, 2.4)));
     for (let k = 0; k < copies; k++) {
       const phase = (TAU * k) / copies;
       ctx.beginPath();
-      for (let i = 0; i <= steps; i++) {
+      for (let i = 0; i <= upTo; i++) {
         const t = (TAU * i) / steps;
         let r = ring.r + (ring.a * (Math.sin(ring.n * t + phase + turn) + ring.mix * Math.sin(ring.m * t - phase))) / (1 + ring.mix);
         if (damage) r += damage * 0.22 * wobble(t, k, seal.seed[20 + ri] / 40) * (0.4 + ring.r);
