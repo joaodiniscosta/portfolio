@@ -3,6 +3,7 @@ import { projects } from "../content";
 import { between, settle } from "../lib/entrance";
 import { drawGround, drawSeal, prepare, sealFromText } from "../lib/guilloche";
 import { calm, useLamp } from "../lib/lamp";
+import Akhet from "./Akhet";
 import { inksOf, useCanvas } from "./Seal";
 import Sentinel from "./Sentinel";
 
@@ -54,7 +55,7 @@ function Note({ project, onDemo }) {
     if (come < 1) { p.ctx.beginPath(); p.ctx.rect(0, 0, p.w * settle(between(come, 0, 0.5)), p.h); p.ctx.clip(); }
     drawGround(p.ctx, p.w, p.h, seal, inks[0], tilt.current);
     p.ctx.restore();
-    // Wide notes carry the seal on the right; on phones it rises from the bottom edge.
+    // The seal is on the right; on phones it rises from the bottom edge.
     const narrow = p.w < 520;
     const r = narrow ? p.w * 0.47 : Math.min(p.h * 0.62, p.w * 0.33);
     const [x, y] = narrow ? [p.w * 0.5, p.h - 14] : [p.w - r * 0.72, p.h * 0.5];
@@ -93,7 +94,7 @@ function Note({ project, onDemo }) {
   }, [lamp]);
 
   return (
-    <li className={`note is-${project.tone}${project.wide ? " is-wide" : ""}`}>
+    <li className={`note is-${project.tone}`}>
       <canvas ref={ref} aria-hidden="true" />
       <div className="note-text">
         <h3>
@@ -117,10 +118,11 @@ export default function Projects() {
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <div className="section is-tight"><h2 id="projects-title">Things I’ve built</h2></div>
+      <div className="section notes">
+        <Akhet />
+        <ul>{projects.map((p) => <Note key={p.title} project={p} onDemo={setDemo} />)}</ul>
+      </div>
       <Sentinel />
-      <ul className="section notes">
-        {projects.map((p) => <Note key={p.title} project={p} onDemo={setDemo} />)}
-      </ul>
       {demo && <Demo project={demo} onClose={closeDemo} />}
     </section>
   );

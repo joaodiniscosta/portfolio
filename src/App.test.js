@@ -26,6 +26,17 @@ test("projects that run link to the app and to the code", () => {
   expect(screen.getByLabelText("Demo of JustNext")).toBeInTheDocument();
 });
 
+test("Akhet comes first, and its sizes can be chosen", () => {
+  render(<App />);
+  const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+  expect(titles.indexOf("Akhet")).toBeLessThan(titles.indexOf("Taut"));
+  expect(titles).not.toContain("NeuroHR");
+  expect(screen.getByRole("link", { name: /Open the app\s*: Akhet/ })).toHaveAttribute("href", "https://joaodiniscosta.github.io/akhet/");
+  expect(screen.getByRole("radio", { name: /Over \$1\s*million/ })).toBeChecked();
+  fireEvent.click(screen.getByRole("radio", { name: /Under \$1,000/ }));
+  expect(screen.getByRole("radio", { name: /Under \$1,000/ })).toBeChecked();
+});
+
 test("the page renders and the audit reacts to a switch", () => {
   render(<App />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("João Dinis Costa");

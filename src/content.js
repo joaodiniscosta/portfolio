@@ -48,6 +48,26 @@ export const roles = [
   },
 ];
 
+// The main project. `sizes` is what the first run of Akhet found: size of the deposit, how many were tried, how many couldn't leave in full.
+export const akhet = {
+  title: "Akhet",
+  question: "How much of your DeFi deposit could you withdraw right now?",
+  summary:
+    "Paste an address. Akhet simulates withdrawing every deposit it finds in Aave, Spark and ERC-4626 vaults, on Ethereum and Base, and counts the money that arrives. You don’t connect a wallet or sign anything, and there’s no server.",
+  stack: "Solidity, viem, React",
+  href: "https://github.com/joaodiniscosta/akhet",
+  app: "https://joaodiniscosta.github.io/akhet/",
+  finding: "Deposits that couldn’t leave in full, by size",
+  method: "I tried the usual withdrawal on 1,629 deposits in 201 Morpho vaults on 25 December 2026. Choose a size, and the seal comes undone by that much.",
+  sizes: [
+    ["Under $1,000", 349, 21],
+    ["$1,000 to $10,000", 278, 22],
+    ["$10,000 to $100,000", 378, 38],
+    ["$100,000 to $1\u00a0million", 407, 58],
+    ["Over $1\u00a0million", 217, 69],
+  ],
+};
+
 export const sentinel = {
   title: "SentinelWeb",
   summary:
@@ -60,6 +80,15 @@ export const sentinel = {
 // `app` opens the running project and `demo` is a video; both are optional.
 export const projects = [
   {
+    title: "Taut",
+    summary: "Spending limits for AI agents that pay. It works out the most an agent could ever cost you, then proves it by robbing the account on real contracts. Test networks only.",
+    stack: "Solidity, ERC-7710, MCP, React",
+    href: "https://github.com/joaodiniscosta/taut",
+    app: "https://joaodiniscosta.github.io/taut/",
+    demo: "https://joaodiniscosta.github.io/taut/demo.mp4",
+    tone: "teal",
+  },
+  {
     title: "Plexus",
     summary: "Proves that a file existed and hasn’t changed. It draws the file’s SHA-256 fingerprint as a disc of glass and registers it on a blockchain, and the file never leaves your device.",
     stack: "Solidity, ethers.js, React",
@@ -67,7 +96,6 @@ export const projects = [
     app: "https://joaodiniscosta.github.io/Plexus/",
     demo: "https://joaodiniscosta.github.io/Plexus/demo.mp4",
     tone: "azure",
-    wide: true,
   },
   {
     title: "JustNext",
@@ -84,20 +112,6 @@ export const projects = [
     stack: "Python, NewsAPI, SMTP",
     href: "https://github.com/joaodiniscosta/SmartHeadlines",
     tone: "ochre",
-  },
-  {
-    title: "NeuroHR",
-    summary: "A human resources API for employees, departments and company assets, built by a team of five for a secure software course.",
-    stack: "Java, Spring Boot, Docker",
-    href: "https://github.com/joaodiniscosta/neuroHR",
-    tone: "teal",
-  },
-  {
-    title: "RobDroneGo",
-    summary: "A web interface that lets school staff send drones and robots on tasks, with live video and telemetry.",
-    stack: "TypeScript, Node.js",
-    href: "https://github.com/joaodiniscosta/RobDroneGo",
-    tone: "violet",
   },
 ];
 

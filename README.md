@@ -10,11 +10,12 @@ The site borrows the language of security printing, the craft that makes banknot
 - **Portrait:** a photo turned into engraved lines by a WebGL shader, over a guilloché rosette.
 - **UV lamp:** follows the pointer or finger, and the button in the header switches it on for the whole page (dark theme).
 - **Seals:** each one is drawn from the SHA-256 hash of the text beside it. Same text, same seal.
+- **Akhet:** the main project is the largest note. Its seal comes undone by the share of deposits that couldn’t be withdrawn, for the size you choose.
 - **SentinelWeb demo:** runs the scoring rules of the [real extension](https://github.com/joaodiniscosta/SentinelWeb).
 
 ## Editing
 
-All the text is in `src/content.js`. A project with `app` gets a button that opens it, and one with `demo` gets a video player. To replace the CV, overwrite `public/joao-dinis-costa-cv.pdf`.
+All the text is in `src/content.js`. A project with `app` gets a button that opens it, and one with `demo` gets a video player. Akhet has its own block, `akhet`, with the results it shows. To replace the CV, overwrite `public/joao-dinis-costa-cv.pdf`.
 
 | Path | What it holds |
 | --- | --- |
