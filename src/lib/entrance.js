@@ -7,7 +7,7 @@ const BLOCKS = [
   ".section > h2", ".projects h2", ".role", ".sentinel-text", ".sentinel-score", ".sentinel-controls", ".note", ".degree", ".certificates-title",
   ".certificates li", ".about h2", ".about-prose p", ".facts > div", ".contact-text > *", ".contact-seal",
 ].join(",");
-const LONGEST = 1200; // a slow font or picture doesn't hold the page back for longer than this
+const LONGEST = 900; // a slow font or picture doesn't hold the page back for longer than this
 
 export const animated = () => !!window.IntersectionObserver;
 export const settle = (t) => 1 - Math.pow(1 - t, 3);
