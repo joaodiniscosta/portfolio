@@ -34,6 +34,7 @@ npm run dev            # development
 npm run lint           # ESLint and Prettier
 npm test               # hashing, scoring and render tests
 npm run build          # production build in ./dist
+npm run test:browser   # the built site in a computer's browser and an iPhone's, with accessibility checks
 ```
 
 Every push to `main` goes through all of these, and is only published to GitHub Pages if they pass.
