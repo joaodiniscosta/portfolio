@@ -8,15 +8,27 @@ export const HEADERS = [
 ];
 
 export const WEAKNESSES = [
-  { id: "unsafe", name: "The policy allows unsafe-inline", weight: 15, why: "Costs points only while there is a policy to weaken" },
-  { id: "sri", name: "External scripts have no integrity hash", weight: 10, why: "A tampered script would go unnoticed" },
+  {
+    id: "unsafe",
+    name: "The policy allows unsafe-inline",
+    weight: 15,
+    why: "Costs points only while there is a policy to weaken",
+  },
+  {
+    id: "sri",
+    name: "External scripts have no integrity hash",
+    weight: 10,
+    why: "A tampered script would go unnoticed",
+  },
 ];
 
 export const PASS_MARK = 70;
 
 export function score(site) {
   let total = 100;
-  HEADERS.forEach((h) => { if (!site[h.id]) total -= h.weight; });
+  HEADERS.forEach((h) => {
+    if (!site[h.id]) total -= h.weight;
+  });
   if (site.csp && site.unsafe) total -= 15;
   total = Math.max(0, total);
   if (site.sri) total = Math.max(0, total - 10);

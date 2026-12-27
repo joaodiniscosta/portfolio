@@ -17,27 +17,28 @@ The site borrows the language of security printing, the craft that makes banknot
 
 All the text is in `src/content.js`. A project with `app` gets a button that opens it, and one with `demo` gets a video player. Akhet has its own block, `akhet`, with the results it shows. To replace the CV, overwrite `public/joao-dinis-costa-cv.pdf`.
 
-| Path | What it holds |
-| --- | --- |
-| `src/content.js` | Copy, links, roles, projects, certificates |
-| `src/styles.css` | Colours and type for both themes, layout |
-| `src/lib/engraving.js` | Portrait shader |
-| `src/lib/guilloche.js` | Seals and note patterns |
-| `src/lib/sentinel.js` | SentinelWeb scoring rules |
-| `src/Assets/portrait-map.webp` | Portrait data for the shader (red: tone, green: depth, blue: cut-out) |
+| Path                           | What it holds                                                         |
+| ------------------------------ | --------------------------------------------------------------------- |
+| `src/content.js`               | Copy, links, roles, projects, certificates                            |
+| `src/styles.css`               | Colours and type for both themes, layout                              |
+| `src/lib/engraving.js`         | Portrait shader                                                       |
+| `src/lib/guilloche.js`         | Seals and note patterns                                               |
+| `src/lib/sentinel.js`          | SentinelWeb scoring rules                                             |
+| `src/assets/portrait-map.webp` | Portrait data for the shader (red: tone, green: depth, blue: cut-out) |
 
 ## Running it
 
 ```bash
 npm install
-npm start       # development
-npm test        # hashing, scoring and render tests
-npm run build   # production build in ./build
+npm run dev            # development
+npm run lint           # ESLint and Prettier
+npm test               # hashing, scoring and render tests
+npm run build          # production build in ./dist
 ```
 
-Every push to `main` deploys to GitHub Pages.
+Every push to `main` goes through all of these, and is only published to GitHub Pages if they pass.
 
-Built with React. Type: Commissioner.
+Built with React and Vite. Type: Commissioner.
 
 ## Contact
 

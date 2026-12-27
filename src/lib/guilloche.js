@@ -14,15 +14,40 @@ export function sealFromText(text) {
     seed: b,
     shift,
     rings: [
-      { r: 0.8, a: 0.1 + unit(0) * 0.06, n: pick(1, 14, 34), m: pick(2, 3, 9), mix: 0.25 + unit(3) * 0.5, copies: pick(4, 7, 11), ink: 0 },
-      { r: 0.52 + unit(5) * 0.06, a: 0.13 + unit(6) * 0.08, n: pick(7, 6, 17), m: pick(8, 2, 6), mix: 0.2 + unit(9) * 0.7, copies: pick(10, 10, 16), ink: 1 },
-      { r: 0.24 + unit(11) * 0.06, a: 0.12 + unit(12) * 0.08, n: pick(13, 3, 9), m: pick(14, 2, 5), mix: unit(15) * 0.6, copies: pick(16, 8, 14), ink: 2 },
+      {
+        r: 0.8,
+        a: 0.1 + unit(0) * 0.06,
+        n: pick(1, 14, 34),
+        m: pick(2, 3, 9),
+        mix: 0.25 + unit(3) * 0.5,
+        copies: pick(4, 7, 11),
+        ink: 0,
+      },
+      {
+        r: 0.52 + unit(5) * 0.06,
+        a: 0.13 + unit(6) * 0.08,
+        n: pick(7, 6, 17),
+        m: pick(8, 2, 6),
+        mix: 0.2 + unit(9) * 0.7,
+        copies: pick(10, 10, 16),
+        ink: 1,
+      },
+      {
+        r: 0.24 + unit(11) * 0.06,
+        a: 0.12 + unit(12) * 0.08,
+        n: pick(13, 3, 9),
+        m: pick(14, 2, 5),
+        mix: unit(15) * 0.6,
+        copies: pick(16, 8, 14),
+        ink: 2,
+      },
     ],
   };
 }
 
 // Cheap repeatable noise, used to unravel a seal.
-const wobble = (t, k, s) => Math.sin(t * 3 + k * 1.7 + s) * 0.5 + Math.sin(t * 7 - k * 2.3 + s * 2) * 0.3 + Math.sin(t * 17 + k * 5.1) * 0.2;
+const wobble = (t, k, s) =>
+  Math.sin(t * 3 + k * 1.7 + s) * 0.5 + Math.sin(t * 7 - k * 2.3 + s * 2) * 0.3 + Math.sin(t * 17 + k * 5.1) * 0.2;
 
 /**
  * @param damage 0 draws the seal whole, 1 lets its lines come apart
@@ -48,7 +73,9 @@ export function drawSeal(ctx, cx, cy, radius, seal, inks, { damage = 0, tilt = 0
       ctx.beginPath();
       for (let i = 0; i <= upTo; i++) {
         const t = (TAU * i) / steps;
-        let r = ring.r + (ring.a * (Math.sin(ring.n * t + phase + turn) + ring.mix * Math.sin(ring.m * t - phase))) / (1 + ring.mix);
+        let r =
+          ring.r +
+          (ring.a * (Math.sin(ring.n * t + phase + turn) + ring.mix * Math.sin(ring.m * t - phase))) / (1 + ring.mix);
         if (damage) r += damage * 0.22 * wobble(t, k, seal.seed[20 + ri] / 40) * (0.4 + ring.r);
         const x = cx + Math.cos(t) * r * radius;
         const y = cy + Math.sin(t) * r * radius;

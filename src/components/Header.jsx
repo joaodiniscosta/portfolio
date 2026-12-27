@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { useLamp } from "../lib/lamp";
+import { useEffect, useRef, useState } from "react";
+import { useLamp } from "../lib/lamp.js";
 
 const SECTIONS = [
   ["experience", "Experience"],
@@ -43,10 +43,14 @@ export default function Header({ onToggleLamp }) {
 
   return (
     <header className={`header${solid || open ? " is-solid" : ""}${open ? " is-open" : ""}`}>
-      <a className="header-name" href="#top" onClick={() => setOpen(false)}>JDC<span className="sr"> — back to top</span></a>
+      <a className="header-name" href="#top" onClick={() => setOpen(false)}>
+        JDC<span className="sr"> — back to top</span>
+      </a>
       <nav id="menu" className="nav" aria-label="Sections">
         {SECTIONS.map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
+          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+            {label}
+          </a>
         ))}
       </nav>
       <button type="button" className="lamp" aria-pressed={lamp} onClick={onToggleLamp}>

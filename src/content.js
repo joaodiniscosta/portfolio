@@ -4,7 +4,7 @@ export const links = {
   email: "joaodinis.costa@hotmail.com",
   github: "https://github.com/joaodiniscosta",
   linkedin: "https://www.linkedin.com/in/jo%C3%A3omigueldinismoreiracosta/",
-  cv: `${process.env.PUBLIC_URL}/joao-dinis-costa-cv.pdf`,
+  cv: `${import.meta.env.BASE_URL}joao-dinis-costa-cv.pdf`,
 };
 
 export const intro =
@@ -15,22 +15,26 @@ export const roles = [
     title: "Team Leader, ServiceNow",
     company: "Deloitte",
     period: "2026 to present",
-    summary:
-      "I lead 15 developers and oversee how a low-code application with more than 30,000 active users evolves.",
+    summary: "I lead 15 developers and oversee how a low-code application with more than 30,000 active users evolves.",
     points: [
       ["Roadmap", "I define the technical roadmap with Product Owners, so the work follows the business objectives."],
       ["Mentoring", "I mentor junior engineers and set the bar for code quality across the team."],
-      ["Operations", "I streamline GBS processes and instance transitions to keep the platform stable through critical phases."],
+      [
+        "Operations",
+        "I streamline GBS processes and instance transitions to keep the platform stable through critical phases.",
+      ],
     ],
   },
   {
     title: "Tech Analyst, ServiceNow",
     company: "Deloitte",
     period: "2024 to 2026",
-    summary:
-      "I helped the platform evolve, building new features shaped by monitoring and user feedback.",
+    summary: "I helped the platform evolve, building new features shaped by monitoring and user feedback.",
     points: [
-      ["Specification", "I turned complex business requirements into detailed technical specifications for ServiceNow."],
+      [
+        "Specification",
+        "I turned complex business requirements into detailed technical specifications for ServiceNow.",
+      ],
       ["Incidents", "I resolved technical bottlenecks and system incidents before they slowed the team down."],
       ["Performance", "I analysed system metrics to find risks and keep the platform responsive under high load."],
     ],
@@ -39,8 +43,7 @@ export const roles = [
     title: "Full-stack Developer, JavaScript and .NET",
     company: "Samsys",
     period: "2024",
-    summary:
-      "I worked directly with clients on tailored solutions and built two new modules for an existing platform.",
+    summary: "I worked directly with clients on tailored solutions and built two new modules for an existing platform.",
     points: [
       ["Clients", "I met clients to understand what they needed, then delivered custom solutions to match."],
       ["Integration", "I extended existing platforms in modules, with clean architecture that is easy to maintain."],
@@ -59,7 +62,8 @@ export const akhet = {
   app: "https://joaodiniscosta.github.io/akhet/",
   demo: "https://joaodiniscosta.github.io/akhet/demo.mp4",
   finding: "Deposits that couldn’t leave in full, by size",
-  method: "I tried the usual withdrawal on 1,629 deposits in 201 Morpho vaults on 25 December 2026. Choose a size, and the seal comes undone by that much.",
+  method:
+    "I tried the usual withdrawal on 1,629 deposits in 201 Morpho vaults on 25 December 2026. Choose a size, and the seal comes undone by that much.",
   sizes: [
     ["Under $1,000", 349, 21],
     ["$1,000 to $10,000", 278, 22],
@@ -82,7 +86,8 @@ export const sentinel = {
 export const projects = [
   {
     title: "Taut",
-    summary: "Spending limits for AI agents that pay. It works out the most an agent could ever cost you, then proves it by robbing the account on real contracts. Test networks only.",
+    summary:
+      "Spending limits for AI agents that pay. It works out the most an agent could ever cost you, then proves it by robbing the account on real contracts. Test networks only.",
     stack: "Solidity, ERC-7710, MCP, React",
     href: "https://github.com/joaodiniscosta/taut",
     app: "https://joaodiniscosta.github.io/taut/",
@@ -91,7 +96,8 @@ export const projects = [
   },
   {
     title: "Plexus",
-    summary: "Proves that a file existed and hasn’t changed. It draws the file’s SHA-256 fingerprint as a disc of glass and registers it on a blockchain, and the file never leaves your device.",
+    summary:
+      "Proves that a file existed and hasn’t changed. It draws the file’s SHA-256 fingerprint as a disc of glass and registers it on a blockchain, and the file never leaves your device.",
     stack: "Solidity, ethers.js, React",
     href: "https://github.com/joaodiniscosta/Plexus",
     app: "https://joaodiniscosta.github.io/Plexus/",
@@ -100,7 +106,8 @@ export const projects = [
   },
   {
     title: "JustNext",
-    summary: "A to-do app that works like a take-a-number queue: one paper ticket is served at a time, and the rest wait their turn.",
+    summary:
+      "A to-do app that works like a take-a-number queue: one paper ticket is served at a time, and the rest wait their turn.",
     stack: "React, Supabase, PostgreSQL",
     href: "https://github.com/joaodiniscosta/JustNext",
     app: "https://joaodiniscosta.github.io/JustNext/",
@@ -121,7 +128,11 @@ export const degrees = [
     title: "Master’s in Cybersecurity",
     issuer: "ISEP, Porto",
     period: "2024 to present",
-    subjects: ["Network security and architecture", "Cryptography and secure communications", "Cloud security and zero trust"],
+    subjects: [
+      "Network security and architecture",
+      "Cryptography and secure communications",
+      "Cloud security and zero trust",
+    ],
   },
   {
     title: "Bachelor’s in Software Engineering",

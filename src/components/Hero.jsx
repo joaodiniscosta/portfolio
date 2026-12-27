@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
-import { intro, links } from "../content";
-import { createEngraving } from "../lib/engraving";
-import { createFlatEngraving } from "../lib/engravingFlat";
-import { animated } from "../lib/entrance";
-import { calm, useLamp } from "../lib/lamp";
-import { inksOf } from "./Seal";
-import portraitMap from "../Assets/portrait-map.webp";
+import { useEffect, useRef, useState } from "react";
+import { intro, links } from "../content.js";
+import { createEngraving } from "../lib/engraving.js";
+import { createFlatEngraving } from "../lib/engravingFlat.js";
+import { animated } from "../lib/entrance.js";
+import { calm, useLamp } from "../lib/lamp.js";
+import { inksOf } from "./Seal.jsx";
+import portraitMap from "../assets/portrait-map.webp";
 
 function HeroText({ ghost }) {
   // The ghost is the same text in lamp colours, clipped to the lamp's disc.
@@ -13,11 +13,19 @@ function HeroText({ ghost }) {
   const tab = ghost ? -1 : undefined;
   return (
     <div className="hero-text">
-      <Name className="hero-name"><span>João </span><span>Dinis </span><span>Costa</span></Name>
+      <Name className="hero-name">
+        <span>João </span>
+        <span>Dinis </span>
+        <span>Costa</span>
+      </Name>
       <p className="hero-intro">{intro}</p>
       <p className="hero-actions">
-        <a className="button" href={`mailto:${links.email}`} tabIndex={tab}>Email me</a>
-        <a className="button is-quiet" href={links.cv} target="_blank" rel="noopener noreferrer" tabIndex={tab}>Read my CV</a>
+        <a className="button" href={`mailto:${links.email}`} tabIndex={tab}>
+          Email me
+        </a>
+        <a className="button is-quiet" href={links.cv} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
+          Read my CV
+        </a>
       </p>
     </div>
   );
@@ -92,18 +100,31 @@ export default function Hero() {
       const dpr = Math.min(window.devicePixelRatio || 1, box.w < 640 ? 3 : 2);
       if (plain) {
         const css = getComputedStyle(el);
-        draw({ width: box.w, height: box.h, dpr, ...plan, inks: inksOf(el), ink: css.getPropertyValue("--ink"), uv: lampRef.current });
+        draw({
+          width: box.w,
+          height: box.h,
+          dpr,
+          ...plan,
+          inks: inksOf(el),
+          ink: css.getPropertyValue("--ink"),
+          uv: lampRef.current,
+        });
         return;
       }
       const idle = !target || (lastTouch && now - lastTouch > 3500);
       const goal = idle
         ? still
           ? plan.home
-          : [plan.home[0] + Math.sin(t * 0.5) * plan.lampR * 0.9, plan.home[1] + Math.sin(t * 0.8 + 1) * plan.lampR * 0.75]
+          : [
+              plan.home[0] + Math.sin(t * 0.5) * plan.lampR * 0.9,
+              plan.home[1] + Math.sin(t * 0.8 + 1) * plan.lampR * 0.75,
+            ]
         : target;
       const ease = idle ? 0.045 : 0.2;
       pos = [pos[0] + (goal[0] - pos[0]) * (still ? 1 : ease), pos[1] + (goal[1] - pos[1]) * (still ? 1 : ease)];
-      const radius = plan.lampR * (still ? 1 : Math.min(1, Math.max(0, 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - lampAt) / 0.7)), 3))));
+      const radius =
+        plan.lampR *
+        (still ? 1 : Math.min(1, Math.max(0, 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - lampAt) / 0.7)), 3))));
       const y = Math.max(pos[1], radius + 74); // keeps the disc clear of the header
       draw({
         width: box.w,
@@ -118,10 +139,15 @@ export default function Hero() {
       ghost.current.style.clipPath = `circle(${radius}px at ${pos[0]}px ${y}px)`;
       if (!still || cut < 1) queue(); // with less motion it only draws itself, and then stands still
     };
-    const queue = () => { if (!frame && !dead) frame = requestAnimationFrame(render); };
+    const queue = () => {
+      if (!frame && !dead) frame = requestAnimationFrame(render);
+    };
     wake.current = queue;
 
-    const enter = () => { begun = true; queue(); };
+    const enter = () => {
+      begun = true;
+      queue();
+    };
     window.addEventListener("entrance", enter);
 
     const image = new Image();
@@ -135,7 +161,9 @@ export default function Hero() {
       }
       queue();
     };
-    image.onerror = () => { if (!image.src.includes("?")) image.src = `${portraitMap}?again`; };
+    image.onerror = () => {
+      if (!image.src.includes("?")) image.src = `${portraitMap}?again`;
+    };
     image.src = portraitMap;
 
     const move = (e) => {
@@ -144,7 +172,10 @@ export default function Hero() {
       lastTouch = e.pointerType === "mouse" ? 0 : performance.now();
       queue();
     };
-    const leave = () => { target = null; queue(); };
+    const leave = () => {
+      target = null;
+      queue();
+    };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerdown", move);
     el.addEventListener("pointerleave", leave);
@@ -184,7 +215,9 @@ export default function Hero() {
         aria-label={`Portrait of João Dinis Costa engraved in fine lines, like the portrait on a banknote.${flat ? "" : " A UV lamp moves over it and makes the ink glow."}`}
       />
       <HeroText />
-      <div className="hero-ghost" ref={ghost} aria-hidden="true"><HeroText ghost /></div>
+      <div className="hero-ghost" ref={ghost} aria-hidden="true">
+        <HeroText ghost />
+      </div>
     </section>
   );
 }

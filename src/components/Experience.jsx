@@ -1,5 +1,4 @@
-import React from "react";
-import { roles } from "../content";
+import { roles } from "../content.js";
 
 export default function Experience() {
   return (
@@ -17,7 +16,10 @@ export default function Experience() {
                 <summary>What I {i === 0 ? "do" : "did"} there</summary>
                 <dl>
                   {role.points.map(([name, text]) => (
-                    <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+                    <div key={name}>
+                      <dt>{name}</dt>
+                      <dd>{text}</dd>
+                    </div>
                   ))}
                 </dl>
               </details>

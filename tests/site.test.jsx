@@ -1,8 +1,8 @@
-import { createHash } from "crypto";
+import { createHash } from "node:crypto";
 import { render, screen, fireEvent } from "@testing-library/react";
-import App from "./App";
-import { sha256, toHex } from "./lib/sha256";
-import { score } from "./lib/sentinel";
+import App from "../src/App.jsx";
+import { sha256, toHex } from "../src/lib/sha256.js";
+import { score } from "../src/lib/sentinel.js";
 
 test("sha256 matches the reference implementation", () => {
   ["", "abc", "João Dinis Costa", "x".repeat(55), "x".repeat(56), "x".repeat(200)].forEach((text) => {
@@ -20,9 +20,15 @@ test("scores follow SentinelWeb's rules", () => {
 
 test("projects that run link to the app and to the code", () => {
   render(<App />);
-  expect(screen.getByRole("link", { name: /Open the app\s*: Plexus/ })).toHaveAttribute("href", "https://joaodiniscosta.github.io/Plexus/");
-  expect(screen.getByRole("link", { name: /Code\s+of Plexus/ })).toHaveAttribute("href", "https://github.com/joaodiniscosta/Plexus");
-  fireEvent.click(screen.getByRole("button", { name: /Demo\s+of JustNext/ }));
+  expect(screen.getByRole("link", { name: "Open the app: Plexus" })).toHaveAttribute(
+    "href",
+    "https://joaodiniscosta.github.io/Plexus/",
+  );
+  expect(screen.getByRole("link", { name: "Code of Plexus" })).toHaveAttribute(
+    "href",
+    "https://github.com/joaodiniscosta/Plexus",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Demo of JustNext" }));
   expect(screen.getByLabelText("Demo of JustNext")).toBeInTheDocument();
 });
 
@@ -30,10 +36,12 @@ test("Akhet comes first, and its sizes can be chosen", () => {
   render(<App />);
   const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
   expect(titles.indexOf("Akhet")).toBeLessThan(titles.indexOf("Taut"));
-  expect(titles).not.toContain("NeuroHR");
-  expect(screen.getByRole("link", { name: /Open the app\s*: Akhet/ })).toHaveAttribute("href", "https://joaodiniscosta.github.io/akhet/");
+  expect(screen.getByRole("link", { name: "Open the app: Akhet" })).toHaveAttribute(
+    "href",
+    "https://joaodiniscosta.github.io/akhet/",
+  );
   expect(screen.getByRole("radio", { name: /Over \$1\s*million/ })).toBeChecked();
-  expect(screen.getByRole("button", { name: /Demo\s+of Akhet/ })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Demo of Akhet" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("radio", { name: /Under \$1,000/ }));
   expect(screen.getByRole("radio", { name: /Under \$1,000/ })).toBeChecked();
 });

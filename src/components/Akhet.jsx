@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState } from "react";
-import { akhet } from "../content";
-import { drawGround, drawSeal, prepare, sealFromText } from "../lib/guilloche";
-import { between, settle } from "../lib/entrance";
-import { calm, useLamp } from "../lib/lamp";
-import { inksOf, useCanvas } from "./Seal";
+import { useEffect, useRef, useState } from "react";
+import { akhet } from "../content.js";
+import { drawGround, drawSeal, prepare, sealFromText } from "../lib/guilloche.js";
+import { between, settle } from "../lib/entrance.js";
+import { calm, useLamp } from "../lib/lamp.js";
+import { inksOf, useCanvas } from "./Seal.jsx";
 
 const seal = sealFromText("Akhet");
 const share = ([, tried, stuck]) => stuck / tried;
@@ -23,7 +23,11 @@ export default function Akhet({ onDemo }) {
     const inks = inksOf(canvas);
     p.ctx.save();
     p.ctx.globalAlpha = lamp ? 0.26 : 0.2;
-    if (come < 1) { p.ctx.beginPath(); p.ctx.rect(0, 0, p.w * settle(between(come, 0, 0.5)), p.h); p.ctx.clip(); }
+    if (come < 1) {
+      p.ctx.beginPath();
+      p.ctx.rect(0, 0, p.w * settle(between(come, 0, 0.5)), p.h);
+      p.ctx.clip();
+    }
     drawGround(p.ctx, p.w, p.h, seal, inks[0]);
     p.ctx.restore();
     // The seal stands in the room that the layout leaves for it, and the ground fades out before the sizes begin.
@@ -37,14 +41,26 @@ export default function Akhet({ onDemo }) {
     p.ctx.fillStyle = fade;
     p.ctx.fillRect(0, end - 130, p.w, p.h);
     p.ctx.restore();
-    drawSeal(p.ctx, b.left - a.left + b.width / 2, b.top - a.top + b.height / 2, Math.min(b.width, b.height) / 2, seal, inks, { damage: damage.current, line: 0.9, come: between(come, 0.16, 1) });
+    drawSeal(
+      p.ctx,
+      b.left - a.left + b.width / 2,
+      b.top - a.top + b.height / 2,
+      Math.min(b.width, b.height) / 2,
+      seal,
+      inks,
+      { damage: damage.current, line: 0.9, come: between(come, 0.16, 1) },
+    );
   };
   const [ref, far] = useCanvas(paint, [lamp]);
 
   useEffect(() => {
     const from = damage.current;
     if (from === goal) return undefined;
-    if (calm()) { damage.current = goal; paint(ref.current); return undefined; }
+    if (calm()) {
+      damage.current = goal;
+      paint(ref.current);
+      return undefined;
+    }
     let frame = 0;
     let start = 0;
     const step = (now) => {
@@ -63,14 +79,24 @@ export default function Akhet({ onDemo }) {
     <article className="note is-main" aria-labelledby="akhet-title">
       <canvas ref={ref} aria-hidden="true" />
       <div className="note-text">
-        <h3 id="akhet-title"><a href={akhet.app} target="_blank" rel="noopener noreferrer">{akhet.title}</a></h3>
+        <h3 id="akhet-title">
+          <a href={akhet.app} target="_blank" rel="noopener noreferrer">
+            {akhet.title}
+          </a>
+        </h3>
         <p className="main-question">{akhet.question}</p>
         <p>{akhet.summary}</p>
         <p className="stack">{akhet.stack}</p>
         <p className="note-actions">
-          <a className="note-open" href={akhet.app} target="_blank" rel="noopener noreferrer">Open the app<span className="sr">: {akhet.title}</span></a>
-          <button type="button" onClick={() => onDemo(akhet)}>Demo<span className="sr"> of {akhet.title}</span></button>
-          <a href={akhet.href} target="_blank" rel="noopener noreferrer">Code<span className="sr"> of {akhet.title}</span></a>
+          <a className="note-open" href={akhet.app} target="_blank" rel="noopener noreferrer">
+            Open the app<span className="sr">: {akhet.title}</span>
+          </a>
+          <button type="button" onClick={() => onDemo(akhet)}>
+            Demo <span className="sr">of {akhet.title}</span>
+          </button>
+          <a href={akhet.href} target="_blank" rel="noopener noreferrer">
+            Code <span className="sr">of {akhet.title}</span>
+          </a>
         </p>
       </div>
       <div ref={room} className="main-seal" aria-hidden="true" />
@@ -83,7 +109,9 @@ export default function Akhet({ onDemo }) {
               <span className="scale-size">
                 <strong>{Math.round(share(s) * 100)}%</strong>
                 <span>{s[0]}</span>
-                <span className="scale-count">{s[2]} of {s[1]}</span>
+                <span className="scale-count">
+                  {s[2]} of {s[1]}
+                </span>
               </span>
             </label>
           ))}

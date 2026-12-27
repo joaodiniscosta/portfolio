@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>João Dinis Costa</title>
+    <meta
+      name="description"
+      content="João Dinis Costa leads a team of 15 ServiceNow developers at Deloitte and studies cybersecurity at ISEP. See his experience, projects and certificates."
+    />
+    <meta name="theme-color" content="#e5ece8" />
+    <link rel="canonical" href="https://joaodiniscosta.github.io/portfolio/" />
+    <link rel="icon" href="%BASE_URL%jdc-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="%BASE_URL%jdc.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%jdc-180.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.json" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://joaodiniscosta.github.io/portfolio/" />
+    <meta property="og:title" content="João Dinis Costa" />
+    <meta property="og:description" content="Team leader, software engineer and cybersecurity student in Portugal." />
+    <meta property="og:image" content="https://joaodiniscosta.github.io/portfolio/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+      /* The paper is there before anything else, in the light it was left in. */
+      html {
+        background: #e5ece8;
+      }
+      html[data-lamp="on"] {
+        background: #140a3a;
+      }
+    </style>
+    <script>
+      // If the server fails to deliver the styles or the app, ask again instead of showing half a page.
+      addEventListener(
+        "error",
+        function (e) {
+          var el = e.target;
+          if (!el || !(el.tagName === "SCRIPT" || (el.tagName === "LINK" && el.rel === "stylesheet"))) return;
+          try {
+            var n = Number(sessionStorage.getItem("again")) || 0;
+            if (n > 2) return;
+            sessionStorage.setItem("again", n + 1);
+            document.documentElement.dataset.again = "";
+            setTimeout(
+              function () {
+                location.reload();
+              },
+              400 + n * 1200,
+            );
+          } catch (x) {}
+        },
+        true,
+      );
+    </script>
+    <script>
+      try {
+        if (localStorage.getItem("uv-lamp") === "on") document.documentElement.dataset.lamp = "on";
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body>
+    <noscript>
+      <h1>João Dinis Costa</h1>
+      <p>
+        This page needs JavaScript. You can still <a href="mailto:joaodinis.costa@hotmail.com">email me</a> or
+        <a href="%BASE_URL%joao-dinis-costa-cv.pdf">read my CV</a>.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -112,11 +112,15 @@ void main(){
 const UNIFORMS = ["size", "dpr", "map", "art", "rose", "fade", "pitch", "lamp", "uv", "cut", "tilt"];
 
 export function createEngraving(canvas, image) {
-  const gl = canvas.getContext && canvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
+  const gl =
+    canvas.getContext && canvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!gl) return null;
 
   const program = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+  for (const [type, src] of [
+    [gl.VERTEX_SHADER, VERT],
+    [gl.FRAGMENT_SHADER, FRAG],
+  ]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, src);
     gl.compileShader(shader);

@@ -4,7 +4,11 @@ const H0 = [];
 const frac = (x) => ((x - Math.floor(x)) * 4294967296) | 0;
 for (let n = 2; K.length < 64; n++) {
   let prime = true;
-  for (let f = 2; f * f <= n; f++) if (n % f === 0) { prime = false; break; }
+  for (let f = 2; f * f <= n; f++)
+    if (n % f === 0) {
+      prime = false;
+      break;
+    }
   if (!prime) continue;
   if (H0.length < 8) H0.push(frac(Math.sqrt(n)));
   K.push(frac(Math.cbrt(n)));
@@ -45,10 +49,18 @@ export function sha256(text) {
       const t1 = (k + S1 + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
       const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
       const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
-      k = g; g = f; f = e; e = (d + t1) | 0;
-      d = c; c = b; b = a; a = (t1 + t2) | 0;
+      k = g;
+      g = f;
+      f = e;
+      e = (d + t1) | 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (t1 + t2) | 0;
     }
-    [a, b, c, d, e, f, g, k].forEach((v, i) => { h[i] = (h[i] + v) | 0; });
+    [a, b, c, d, e, f, g, k].forEach((v, i) => {
+      h[i] = (h[i] + v) | 0;
+    });
   }
   return h.flatMap((v) => [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]);
 }

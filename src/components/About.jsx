@@ -1,5 +1,4 @@
-import React from "react";
-import { about } from "../content";
+import { about } from "../content.js";
 
 export default function About() {
   return (
@@ -7,10 +6,17 @@ export default function About() {
       <div className="section">
         <h2 id="about-title">{about.lead}</h2>
         <div className="about-columns">
-          <div className="about-prose">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+          <div className="about-prose">
+            {about.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
           <dl className="facts">
             {about.facts.map(([name, text]) => (
-              <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
             ))}
           </dl>
         </div>

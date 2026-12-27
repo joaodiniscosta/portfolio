@@ -2,7 +2,10 @@
 import { drawSeal, sealFromText } from "./guilloche";
 
 const N = 512; // the map is read at this size
-const smooth = (a, b, v) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+const smooth = (a, b, v) => {
+  const k = Math.min(1, Math.max(0, (v - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+};
 
 export function createFlatEngraving(canvas, image) {
   const ctx = canvas.getContext && canvas.getContext("2d");
@@ -31,12 +34,15 @@ export function createFlatEngraving(canvas, image) {
     ctx.globalCompositeOperation = "source-over";
 
     const at = (x, y, c) => {
-      const i = Math.floor(((x - ax) / side) * N), j = Math.floor(((y - ay) / side) * N);
+      const i = Math.floor(((x - ax) / side) * N),
+        j = Math.floor(((y - ay) / side) * N);
       return i < 0 || j < 0 || i >= N || j >= N ? 0 : px[(j * N + i) * 4 + c] / 255;
     };
     ctx.fillStyle = ink;
     ctx.beginPath();
-    const x0 = Math.max(0, ax), x1 = Math.min(width, ax + side), step = 1.5;
+    const x0 = Math.max(0, ax),
+      x1 = Math.min(width, ax + side),
+      step = 1.5;
     for (let base = ay; base < Math.min(height, gone) + pitch * 7; base += pitch) {
       let run = [];
       const close = () => {
@@ -55,7 +61,8 @@ export function createFlatEngraving(canvas, image) {
         const tone = at(x, y, 0);
         const dark = uv ? 0.1 + 0.95 * tone * tone : 1 - tone;
         const w = (0.09 + 0.8 * smooth(0.04, 0.95, dark)) * pitch * (1 - smooth(thin, gone, y)) * 0.5;
-        if (at(x, y, 2) > 0.5 && w > 0.02) run.push([x, y, w]); else close();
+        if (at(x, y, 2) > 0.5 && w > 0.02) run.push([x, y, w]);
+        else close();
       }
       close();
     }

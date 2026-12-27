@@ -1,6 +1,5 @@
-import React from "react";
-import { certificates, degrees } from "../content";
-import Seal from "./Seal";
+import { certificates, degrees } from "../content.js";
+import Seal from "./Seal.jsx";
 
 export default function Credentials() {
   return (
@@ -12,8 +11,14 @@ export default function Credentials() {
             <Seal text={`${d.title}, ${d.issuer}`} />
             <div>
               <h3>{d.title}</h3>
-              <p className="degree-meta">{d.issuer}, {d.period}</p>
-              <ul>{d.subjects.map((s) => <li key={s}>{s}</li>)}</ul>
+              <p className="degree-meta">
+                {d.issuer}, {d.period}
+              </p>
+              <ul>
+                {d.subjects.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
@@ -25,7 +30,9 @@ export default function Credentials() {
             <Seal text={`${c.title}, ${c.issuer}, ${c.year}`} line={0.8} />
             <div>
               <p className="certificate-name">{c.title}</p>
-              <p className="certificate-meta">{c.issuer}, {c.year}</p>
+              <p className="certificate-meta">
+                {c.issuer}, {c.year}
+              </p>
             </div>
           </li>
         ))}

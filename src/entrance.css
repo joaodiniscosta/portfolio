@@ -1,39 +1,132 @@
 /* How the page arrives. Nothing stays afterwards. */
-@property --cut { syntax: "<number>"; inherits: true; initial-value: 0.96; }
-@property --gap { syntax: "<number>"; inherits: true; initial-value: 1; }
-:root { --settle: cubic-bezier(0.16, 0.8, 0.24, 1); --even: cubic-bezier(0.45, 0.05, 0.25, 1); }
-html:not([data-stage]) #root { visibility: hidden; }
+@property --cut {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.96;
+}
+@property --gap {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+:root {
+  --settle: cubic-bezier(0.16, 0.8, 0.24, 1);
+  --even: cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+html:not([data-stage]) #root {
+  visibility: hidden;
+}
 /* A mask ends with the box, and the tail of a letter doesn't. */
-.hero-name, h2, h3 { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.hero-name,
+h2,
+h3 {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
 
-@keyframes appear { from { opacity: 0; } }
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
 
 /* Letters begin as fine lines and swell until they are solid, like the portrait. */
-@keyframes engrave { from { --cut: 0; --gap: 0; } 62% { --gap: 0; } to { --cut: 0.96; --gap: 1; } }
-@keyframes rule { from { transform: scaleX(0); } }
-[data-stage="in"] .hero-text .hero-name, .arrives:is(h2, h3), .arrives :is(h3, .sentinel-score strong) {
-  --pitch: 0.085em;
-  -webkit-mask-image: repeating-linear-gradient(177deg, #000 0 calc(var(--pitch) * var(--cut)), rgb(0 0 0 / var(--gap)) calc(var(--pitch) * var(--cut) + 0.4px) var(--pitch));
-  mask-image: repeating-linear-gradient(177deg, #000 0 calc(var(--pitch) * var(--cut)), rgb(0 0 0 / var(--gap)) calc(var(--pitch) * var(--cut) + 0.4px) var(--pitch));
+@keyframes engrave {
+  from {
+    --cut: 0;
+    --gap: 0;
+  }
+  62% {
+    --gap: 0;
+  }
+  to {
+    --cut: 0.96;
+    --gap: 1;
+  }
 }
-:is(.role, .certificates li, .degree) h3, .arrives:is(h3), .note h3 { --pitch: 0.13em; }
-[data-stage="in"] .hero-text .hero-name { animation: engrave 1.7s var(--even) both; }
-[data-stage="in"] .hero-intro { animation: appear 0.9s 0.6s backwards; }
-[data-stage="in"] .hero-actions { animation: appear 0.9s 0.8s backwards; }
-[data-stage="in"] .header { animation: appear 0.9s 0.3s backwards; }
-.arrives:not(.is-in, .is-still) { opacity: 0; }
-.arrives.is-in { animation: appear 0.8s var(--wait) backwards; }
-.arrives.is-in:is(h2, h3) { animation: engrave 1.3s var(--wait) var(--even) backwards; }
-.arrives.is-in :is(h3, strong) { animation: engrave 1.3s calc(var(--wait) + 0.15s) var(--even) backwards; }
-.arrives:is(.role, .certificates li) { position: relative; border-top-color: transparent; }
-.arrives:is(.role, .certificates li)::before { content: ""; position: absolute; inset: -1.5px 0 auto; height: 1.5px; background: var(--ink); transform-origin: 0 0; }
-.certificates li.arrives::before { top: -1px; height: 1px; background: var(--rule); }
-.arrives.is-in::before { animation: rule 1.2s var(--wait) var(--settle) backwards; }
-.hero-canvas.is-flat { animation: appear 1.4s 0.2s backwards; }
+@keyframes rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+[data-stage="in"] .hero-text .hero-name,
+.arrives:is(h2, h3),
+.arrives :is(h3, .sentinel-score strong) {
+  --pitch: 0.085em;
+  -webkit-mask-image: repeating-linear-gradient(
+    177deg,
+    #000 0 calc(var(--pitch) * var(--cut)),
+    rgb(0 0 0 / var(--gap)) calc(var(--pitch) * var(--cut) + 0.4px) var(--pitch)
+  );
+  mask-image: repeating-linear-gradient(
+    177deg,
+    #000 0 calc(var(--pitch) * var(--cut)),
+    rgb(0 0 0 / var(--gap)) calc(var(--pitch) * var(--cut) + 0.4px) var(--pitch)
+  );
+}
+:is(.role, .certificates li, .degree) h3,
+.arrives:is(h3),
+.note h3 {
+  --pitch: 0.13em;
+}
+[data-stage="in"] .hero-text .hero-name {
+  animation: engrave 1.7s var(--even) both;
+}
+[data-stage="in"] .hero-intro {
+  animation: appear 0.9s 0.6s backwards;
+}
+[data-stage="in"] .hero-actions {
+  animation: appear 0.9s 0.8s backwards;
+}
+[data-stage="in"] .header {
+  animation: appear 0.9s 0.3s backwards;
+}
+.arrives:not(.is-in, .is-still) {
+  opacity: 0;
+}
+.arrives.is-in {
+  animation: appear 0.8s var(--wait) backwards;
+}
+.arrives.is-in:is(h2, h3) {
+  animation: engrave 1.3s var(--wait) var(--even) backwards;
+}
+.arrives.is-in :is(h3, strong) {
+  animation: engrave 1.3s calc(var(--wait) + 0.15s) var(--even) backwards;
+}
+.arrives:is(.role, .certificates li) {
+  position: relative;
+  border-top-color: transparent;
+}
+.arrives:is(.role, .certificates li)::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px 0 auto;
+  height: 1.5px;
+  background: var(--ink);
+  transform-origin: 0 0;
+}
+.certificates li.arrives::before {
+  top: -1px;
+  height: 1px;
+  background: var(--rule);
+}
+.arrives.is-in::before {
+  animation: rule 1.2s var(--wait) var(--settle) backwards;
+}
+.hero-canvas.is-flat {
+  animation: appear 1.4s 0.2s backwards;
+}
 
 /* Less motion: nothing travels, turns or is drawn. Letters and portrait still swell from fine lines, in place, and the rest fades in. */
 @media (prefers-reduced-motion: reduce) {
-  [data-stage="in"] .hero-canvas, [data-stage="in"] .hero-ghost { animation: appear 1.4s 0.1s backwards; }
-  .arrives.is-in::before { animation: none; }
-  .arrives.is-in { animation-duration: 1.1s; }
+  [data-stage="in"] .hero-canvas,
+  [data-stage="in"] .hero-ghost {
+    animation: appear 1.4s 0.1s backwards;
+  }
+  .arrives.is-in::before {
+    animation: none;
+  }
+  .arrives.is-in {
+    animation-duration: 1.1s;
+  }
 }
