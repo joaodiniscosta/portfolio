@@ -15,7 +15,7 @@ The site borrows the language of security printing, the craft that makes banknot
 
 ## Editing
 
-All the text is in `src/content.js`. A project with `app` gets a button that opens it, and one with `demo` gets a video player. Akhet has its own block, `akhet`, with the results it shows. To replace the CV, overwrite `public/joao-dinis-costa-cv.pdf`.
+All the text is in `src/content.js`. A project with `app` gets a button that opens it, one with `demo` gets a video player, and one with neither shows its `status`. Akhet has its own block, `akhet`, with the results it shows. To replace the CV, overwrite `public/joao-dinis-costa-cv.pdf`.
 
 | Path                           | What it holds                                                         |
 | ------------------------------ | --------------------------------------------------------------------- |

@@ -8,7 +8,7 @@ export const links = {
 };
 
 export const intro =
-  "I lead a team of 15 developers at Deloitte, on a ServiceNow application used by more than 30,000 people. I’m also studying for a master’s in cybersecurity.";
+  "I lead 15 developers at Deloitte and I’m completing a master’s in cybersecurity. I also build security tools for blockchains: withdrawal tests for DeFi deposits, and spending limits for AI agents.";
 
 export const roles = [
   {
@@ -82,7 +82,7 @@ export const sentinel = {
   href: "https://github.com/joaodiniscosta/SentinelWeb",
 };
 
-// `app` opens the running project and `demo` is a video; both are optional.
+// `app` opens the running project, `demo` is a video and `href` is the code. A project without any of them shows its `status`.
 export const projects = [
   {
     title: "Taut",
@@ -93,6 +93,14 @@ export const projects = [
     app: "https://joaodiniscosta.github.io/taut/",
     demo: "https://joaodiniscosta.github.io/taut/demo.mp4",
     tone: "teal",
+  },
+  {
+    title: "Artifact provenance",
+    summary:
+      "My master’s dissertation. A smart contract keeps the hash of every build, and checks it before deployment. In local tests it caught all four attacks it was designed for, with no false alarms.",
+    stack: "Solidity, Hyperledger Besu, CI/CD",
+    status: "In progress, 2026 to 2027",
+    tone: "ochre",
   },
   {
     title: "Plexus",
@@ -113,13 +121,6 @@ export const projects = [
     app: "https://joaodiniscosta.github.io/JustNext/",
     demo: "https://joaodiniscosta.github.io/JustNext/demo.mp4",
     tone: "rose",
-  },
-  {
-    title: "Smart Headlines",
-    summary: "A daily news digest for any topic, fetched, designed and delivered to your inbox automatically.",
-    stack: "Python, NewsAPI, SMTP",
-    href: "https://github.com/joaodiniscosta/SmartHeadlines",
-    tone: "ochre",
   },
 ];
 
@@ -162,7 +163,7 @@ export const about = {
     "Home is Vila Nova de Famalicão, Portugal. Away from work I follow financial markets, train, and keep learning, lately about AI in security and blockchain.",
   ],
   facts: [
-    ["Languages I code in", "C#, Java, Python, TypeScript, JavaScript"],
+    ["Languages I code in", "Solidity, TypeScript, JavaScript, C#, Java, Python"],
     ["What I build with", "ServiceNow, React, Node.js, .NET, PostgreSQL"],
     ["What’s on my machine", "VS Code, Visual Studio, Postman, Kali, Ubuntu, PowerShell"],
     ["Languages I speak", "Portuguese, English, Spanish, some German"],
