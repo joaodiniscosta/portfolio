@@ -72,7 +72,7 @@ export const akhet = {
 export const sentinel = {
   title: "SentinelWeb",
   summary:
-    "A Chrome extension that audits every site you open. It reads the security headers, checks whether external scripts carry integrity hashes, and scores the page out of 100.",
+    "A Chrome extension that audits every site you open. It reads the security headers, checks whether external scripts carry integrity hashes, and scores the page out of 100. A team project for my master’s.",
   invite: "This is its scoring engine. Change the site’s setup and see what it costs.",
   stack: "JavaScript, Manifest V3, FastAPI, PostgreSQL",
   href: "https://github.com/joaodiniscosta/SentinelWeb",
